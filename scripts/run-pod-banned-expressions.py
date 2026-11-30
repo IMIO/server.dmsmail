@@ -15,7 +15,9 @@ import transaction
 
 # appy.pod.evaluator.Compromiser getBannedRex() and underscored (appy 1.0.22, absent from 3.0)
 PATTERNS = (
-    r'(?<![a-zA-Z0-9_.])(exec|eval|input|compile|getattr|setattr|hasattr|open|print|import|del|global)(?!\w)',
+    r'(?<![a-zA-Z0-9_.])(exec|eval|input|compile|getattr|setattr|hasattr|open|print|import|del|global|file|execfile|'
+    r'reload|globals|locals|vars|dir|delattr|type|object|super|exit|quit|raw_input|help|license|credits|copyright|'
+    r'range|xrange|pow|bytearray|buffer|sorted|map|zip|sum)(?!\w)',
     r'__\w+__',
 )
 
