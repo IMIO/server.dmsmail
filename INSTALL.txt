@@ -5,7 +5,7 @@ Each command, specified by the symbol ">", can be executed
  (without the symbol >).
 
 We install the necessary libraries
-> sudo apt install curl g++ gcc make cmake build-essential libreadline6-dev zlib1g-dev libbz2-dev libjpeg62-dev subversion git libpq-dev libxml2-dev libxslt1-dev libssl-dev pkg-config graphviz graphviz-dev odt2txt
+> sudo apt install curl g++ gcc make cmake build-essential libreadline6-dev zlib1g-dev libbz2-dev libjpeg62-dev subversion git libpq-dev libxml2-dev libxslt1-dev libssl-dev pkg-config graphviz graphviz-dev odt2txt poppler-utils
 
 For documentviewer, we need Ruby 2.7.6, wich asks for RVM (Ruby Version Manager) :
 > sudo apt install gnupg2

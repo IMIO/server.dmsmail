@@ -5,7 +5,7 @@ Chaque commande, précisée ci-dessous après le symbole ">", peut être exécut
  (sans taper le symbole >).
 
 Considérant une nouvelle installation d'Ubuntu propre, certaines librairies doivent être installées au préalable
-> sudo apt install curl g++ gcc make cmake build-essential libreadline6-dev zlib1g-dev libbz2-dev libjpeg62-dev subversion git libpq-dev libxml2-dev libxslt1-dev libssl-dev pkg-config graphviz graphviz-dev odt2txt
+> sudo apt install curl g++ gcc make cmake build-essential libreadline6-dev zlib1g-dev libbz2-dev libjpeg62-dev subversion git libpq-dev libxml2-dev libxslt1-dev libssl-dev pkg-config graphviz graphviz-dev odt2txt poppler-utils
 
 Pour documentviewer, nous avons besoin de Ruby 2.7.6, ce qui requiert RVM (Ruby Version Manager) :
 > sudo apt install gnupg2
