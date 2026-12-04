@@ -43,6 +43,35 @@ Changelog
     - Zip logic shared by `DownloadAnnexesBatchActionForm` and `ExportZipForm` moved to `ZipAnnexesMixin`, so
       `ExportZipForm` gets the `_max_total_size`, `_zip_filename`, `_unique_zip_path` and `zipfiles` hooks.
     - The zip file is downloaded without opening a new window.
+- Upgraded imio.dms.mail 3.1.8
+    - Added `activate-light-mode` and `deactivate-light-mode` singles steps: light mode displays only the requests tab.
+    - Demo site: `org_templates_encoder_can_edit` set to False by migrations (as in `configure_demo_site` step).
+    - Added outgoing mail `print_status` field, filled with the date by the PDF exports (element and batch action).
+      A bulk transition is not done when another action (email or print) must yet be done (DMS-1270).
+    - The element PDF export is also available with a single file, returned as is or once converted.
+    - Improved templates to remove delicate keywords maybe soon banned by appy.
+    - Unconfigured `collective.dms.basecontent` SearchableText indexer, transforming every file of a sign request at
+      each reindex: a sign request SearchableText contains its id, title and description. Migration reindexes it.
+    - Added an option to fill empty mail classification categories from the classification folders (DMS-1001).
+    - Ordered imio.esign signers by held position, removed ones dropped from the order (PARAF-527).
+    - As Editor, an agent can mark a hand signed outgoing mail as signed (DMS-1269).
+    - Validated the acroform signature and seal tags of the files to sign against the signers and seal (PARAF-503).
+- Upgraded imio.esign 1.1.0
+    - `pdftotext` is killed after 15 seconds (`acroform.PDFTOTEXT_TIMEOUT`): a malformed pdf could make it hang.
+      When the text of a file cannot be extracted, the error is logged and an error portal message is displayed.
+    - Fixed `events.on_categorized_annex_updated`: only the size of the session holding the annex is updated now.
+    - Added acroform signature and seal tags validation (PARAF-503).
+    - Acroform tags are stored with the file md5 in the file annotation, read again only if the file changed.
+      Errors are computed against the signers and seal and listed by the `esign-acroform-errors` viewlet (PARAF-503).
+    - `@@external-esign-session-create` refuses a session that is not a draft anymore, and the send icon
+      is disabled once clicked.
+    - Added `check_annexes_tags_outside_session` (enabled) and `check_generated_annexes_tags` (disabled) settings
+      (upgrade step to 1004).
+    - Acroform tags all or nothing, a tag unclosed or wrapped over lines is malformed (PARAF-503).
+    - Discriminators must be a tuple of strings, checked by `utils.check_discriminators`
+      (different strings made of the same characters were added to the same session).
+    - Added setting to enforce signers order; the signers order holds held position UIDs (PARAF-527).
+    - When the signers order is enforced, the `Signers` label becomes `Signers (signing order)` with a help icon.
 - Upgraded imio.helpers 1.3.20
     - Added `form_target` on `BaseRenderFancyTree` to set the fancytree form `target` (DMS-1243).
     - Avoided a wrong "Could not update" error in `load_type_from_package` when the xml only edits existing actions.
