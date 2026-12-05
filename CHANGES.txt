@@ -56,6 +56,10 @@ Changelog
     - Ordered imio.esign signers by held position, removed ones dropped from the order (PARAF-527).
     - As Editor, an agent can mark a hand signed outgoing mail as signed (DMS-1269).
     - Validated the acroform signature and seal tags of the files to sign against the signers and seal (PARAF-503).
+    - The "audit-contacts" template is disabled at install and enabled with the `audit_contact_access` setting.
+    - Removed the "d-print" templates, replaced by the "Export to PDF" forms: migration deletes them.
+      Removed `DocumentGenerationOMDashboardHelper` print helpers, the parent dashboard helper is used.
+    - Redirected to container after a dmsmainfile or dmsommainfile is added, as for annexes
 - Upgraded imio.esign 1.1.0
     - `pdftotext` is killed after 15 seconds (`acroform.PDFTOTEXT_TIMEOUT`): a malformed pdf could make it hang.
       When the text of a file cannot be extracted, the error is logged and an error portal message is displayed.
