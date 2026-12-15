@@ -18,6 +18,8 @@ Changelog
 - Upgraded imio.zamqp.core 0.13.2
     - Added `DMSMainFile._is_esign_file_awaited` to know if a file signed in Paraphéo
       is awaited by its esign session (PARAF-587).
+- Upgraded imio.dms.policy to include products-plonehotfix20261215.
+  [chris-adam]
 
 3.1.8 (2026-12-05)
 ------------------
