@@ -6,6 +6,18 @@ Changelog
 
 - Updated requests and urllib3.
   [sgeulette]
+- Upgraded imio.esign 1.1.2
+    - In `utils.add_files_to_session`, reuse the previous used session.
+      Added `utils.session_may_receive` to check the session limits.
+    - Added parameter `annex` to `utils.get_filesize` so the annex is not looked up again.
+    - In `utils.add_files_to_session`, a file that is not found is skipped.
+    - A session that is live in Paraphéo (`utils.LIVE_SESSION_STATES`: `sent`, `to_sign`,
+      `signed`, `returned`) may only be deleted or have files removed from it by a `Manager` (PARAF-587).
+- Upgraded imio.helpers 1.3.21
+    - `cache.get_plone_groups_for_user`: groups are computed for the user id of the cachekey.
+- Upgraded imio.zamqp.core 0.13.2
+    - Added `DMSMainFile._is_esign_file_awaited` to know if a file signed in Paraphéo
+      is awaited by its esign session (PARAF-587).
 
 3.1.8 (2026-12-05)
 ------------------
