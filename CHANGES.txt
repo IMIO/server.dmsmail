@@ -1,12 +1,10 @@
 Changelog
 =========
 
-3.0.63 (unreleased)
+3.0.63 (2026-12-15)
 -------------------
 
 - Upgraded imio.dms.policy to include products-plonehotfix20261215.
-  [chris-adam]
-
 
 3.0.62 (2026-11-11)
 -------------------
